@@ -1,0 +1,470 @@
+/* Scoped to book libraries. The existing user preference still selects the theme. */
+html:has([data-audioshelf]) {
+  --as-gutter: clamp(1.125rem, 3vw, 2.5rem);
+  --as-amber: #ffba73;
+  --as-ink: #27170a;
+  --as-accent: var(--as-amber);
+  --as-nav-height: 0px;
+  --as-display: Georgia, 'Liberation Serif', serif;
+  --as-radius: 0.6rem;
+  --tc-track-progress: var(--as-accent);
+}
+
+.theme-dark:has([data-audioshelf]) {
+  --tc-primary: #18191c;
+  --tc-background: #101113;
+  --tc-foreground: #faf6f0;
+  --tc-foreground-muted: #c1bdb9;
+  --tc-foreground-subdued: #b7b3af;
+  --tc-border: #38383a;
+  --tc-nav-item-hover: #242426;
+  --tc-nav-item-selected: #30261f;
+  --tc-page-gradient: none;
+  --tc-track-bg: #454549;
+}
+.theme-light:has([data-audioshelf]) {
+  --as-accent: #893d07;
+}
+body:has([data-audioshelf]) :focus-visible {
+  outline: 2px solid var(--as-accent);
+  outline-offset: 3px;
+}
+.as-mark,
+.as-shortcuts,
+.as-shortcuts a,
+.as-kicker,
+.as-actions,
+.as-actions > * {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.as-mark {
+  font-size: 1.48rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.as-mark svg,
+.as-mark b,
+.as-kicker,
+.as-shortcuts a:first-child,
+.as-bottom [aria-current] {
+  color: var(--as-accent);
+}
+.as-mark b {
+  font-weight: inherit;
+}
+[data-audioshelf] .box-shadow-toolbar,
+body:has([data-audioshelf]) .box-shadow-appbar {
+  box-shadow: none;
+  border-bottom: 1px solid var(--tc-border);
+}
+[data-audioshelf] .box-shadow-side {
+  background: var(--tc-primary);
+  box-shadow: none;
+}
+[data-audioshelf] .box-shadow-side nav > a {
+  border: none;
+  color: var(--tc-foreground-muted);
+}
+[data-audioshelf] .box-shadow-side nav > a[aria-current] {
+  color: var(--as-accent);
+}
+[data-audioshelf] .box-shadow-side nav .bg-yellow-400,
+[data-audioshelf] [cy-id='progressBar'].bg-yellow-400 {
+  background: var(--as-accent);
+}
+.as-shortcuts {
+  gap: 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-inline-start: 1.5rem;
+}
+.as-shortcuts a {
+  min-height: 2.5rem;
+}
+.as-shortcuts a:hover,
+.as-actions a:hover {
+  text-decoration: underline;
+}
+.as-shortcuts .material-symbols {
+  font-size: 1.1rem;
+}
+@media (min-width: 70rem) {
+  [data-audioshelf] .box-shadow-side {
+    width: 13rem;
+    min-width: 13rem;
+    padding: 1rem 0.65rem 0;
+  }
+  [data-audioshelf] .box-shadow-side nav > a {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.8rem;
+    height: 3.2rem;
+    padding-inline: 1rem;
+    border-radius: var(--as-radius);
+  }
+  [data-audioshelf] .box-shadow-side nav > a span[title] {
+    text-align: start;
+    font-size: 1rem;
+  }
+  [data-audioshelf] .box-shadow-side nav .bg-yellow-400 {
+    display: none;
+  }
+}
+
+/* The colour wash is derived from the same authenticated thumbnail as the cover. */
+.as-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(13rem, 22vw, 19rem);
+  grid-template-areas: 'heading cover' 'position cover' 'actions cover';
+  align-items: center;
+  align-content: center;
+  gap: 1.25rem 3rem;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2rem, 3vw, 3.5rem) 9% clamp(2rem, 3vw, 3.5rem) var(--as-gutter);
+  background: var(--tc-primary);
+  font-size: 1rem;
+}
+.as-wash {
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  filter: blur(40px) saturate(1.4);
+  opacity: 0.55;
+}
+.as-spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--tc-background), transparent 110%), linear-gradient(0deg, var(--tc-background), transparent 28%);
+}
+.as-heading {
+  grid-area: heading;
+  align-self: end;
+}
+.as-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+.as-kicker span {
+  font-size: 1.35rem;
+}
+.as-heading h1,
+.as-catalog h1,
+[data-book-detail] h1 {
+  font: 500 clamp(2.4rem, 4.4vw, 4.6rem)/1.07 var(--as-display);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  margin-block: 0.65rem;
+}
+.as-heading h1 a {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.as-heading h1 + p {
+  font-size: 1.25rem;
+  color: var(--tc-foreground-muted);
+}
+.as-cover {
+  grid-area: cover;
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: var(--as-radius);
+  overflow: hidden;
+  box-shadow: 0 1.2rem 2.6rem #0006;
+}
+.as-position {
+  grid-area: position;
+  max-width: 30rem;
+  font-size: 0.95rem;
+}
+.as-position > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.as-position span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.as-position span:last-child {
+  white-space: nowrap;
+  color: var(--tc-foreground-muted);
+}
+.as-position strong {
+  color: var(--as-accent);
+  font-variant-numeric: tabular-nums;
+}
+.as-position progress,
+.as-detail-progress progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 0.32rem;
+  overflow: hidden;
+  border: none;
+  border-radius: 1rem;
+  background: var(--tc-track-bg);
+  accent-color: var(--as-accent);
+}
+[data-audioshelf] progress::-webkit-progress-bar {
+  background: var(--tc-track-bg);
+}
+[data-audioshelf] progress::-webkit-progress-value {
+  background: var(--as-accent);
+}
+[data-audioshelf] progress::-moz-progress-bar {
+  background: var(--as-accent);
+}
+.as-actions {
+  grid-area: actions;
+  align-self: start;
+  gap: 1.5rem;
+  font-weight: 600;
+}
+.as-actions > *,
+.as-detail-play {
+  min-height: 2.875rem;
+}
+.as-play,
+[data-book-detail] .as-detail-play,
+html:has([data-audioshelf]) .player-shell:not(.fullscreen) .player-play-btn {
+  background: var(--as-amber);
+  color: var(--as-ink);
+  font-weight: 700;
+  border-radius: 2rem;
+  cursor: pointer;
+}
+.as-play,
+[data-book-detail] .as-detail-play {
+  padding-inline: 1.35rem;
+  font-size: 1.05rem;
+}
+.as-play:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.as-actions .material-symbols {
+  font-size: 1.5rem;
+}
+.as-actions a {
+  gap: 0.15rem;
+}
+[data-audioshelf] .as-home h2 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+[data-audioshelf] .box-shadow-book {
+  border-radius: var(--as-radius);
+  box-shadow: 0 0.4rem 1rem #0003;
+}
+[data-audioshelf] [cy-id='detailBottom'] > div:first-child {
+  font-weight: 600;
+}
+[data-audioshelf] [cy-id='detailBottom'] [cy-id='line2'] {
+  font-size: max(0.8em, 0.875rem) !important;
+}
+.as-catalog {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem var(--as-gutter) 0;
+}
+.as-catalog h1 {
+  font-size: 2.4rem;
+}
+.as-catalog [role='group'] {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.25rem;
+}
+.as-catalog button {
+  cursor: pointer;
+  min-height: 2.75rem;
+  padding-inline: 0.85rem;
+  white-space: nowrap;
+  border-radius: 2rem;
+}
+.as-catalog button[aria-pressed='true'] {
+  color: var(--as-ink);
+  background: var(--as-amber);
+  font-weight: 600;
+}
+[data-book-detail] h1 {
+  font-size: clamp(2rem, 3.8vw, 3.75rem);
+}
+[data-book-detail] .as-detail-progress {
+  padding: 0.8rem 0 0;
+  border: 0;
+  background: transparent;
+  width: min(100%, 24rem);
+  max-width: none;
+}
+.as-detail-progress progress {
+  margin-bottom: 0.55rem;
+}
+[data-book-detail] .link-underline {
+  color: var(--as-accent);
+}
+html:has([data-audioshelf]) .player-shell:not(.fullscreen) {
+  bottom: var(--as-nav-height);
+  border-top: 1px solid var(--tc-border);
+  box-shadow: 0 -0.8rem 2.4rem #0002;
+}
+.as-bottom {
+  display: none;
+}
+@media (max-width: 47.99rem), (orientation: landscape) and (max-height: 600px) {
+  html:has([data-audioshelf]) {
+    --as-nav-height: calc(3.75rem + var(--safe-bottom));
+    --media-player-offset: calc(var(--media-player-height) + var(--as-nav-height) + 1rem);
+  }
+  .page-wrapper[data-audioshelf] {
+    height: calc(100dvh - 4rem - var(--media-player-height) - var(--as-nav-height));
+  }
+  .as-bottom {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: var(--as-nav-height);
+    padding: 0 var(--safe-end) var(--safe-bottom) var(--safe-start);
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 45;
+    border-top: 1px solid var(--tc-border);
+    background: var(--tc-primary);
+  }
+  .as-bottom a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    font-size: 0.79rem;
+  }
+  .as-bottom .material-symbols {
+    font-size: 1.45rem;
+  }
+  .as-shortcuts {
+    margin: 0;
+    gap: 1rem;
+    font-size: 0.88rem;
+  }
+  .as-shortcuts a:last-child {
+    display: none;
+  }
+  .as-catalog {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-block-start: 0.5rem;
+  }
+  .as-catalog h1 {
+    font-size: 1.85rem;
+  }
+  .as-catalog button {
+    padding-inline: 0.6rem;
+    font-size: 0.9rem;
+  }
+  .as-spotlight {
+    grid-template-areas: 'cover heading' 'position position' 'actions actions';
+    grid-template-columns: min(32vw, 10rem) minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.5rem var(--as-gutter) 0.75rem;
+  }
+  .as-heading {
+    align-self: center;
+  }
+  .as-heading h1 {
+    font-size: clamp(1.65rem, 7vw, 2.4rem);
+  }
+  .as-heading h1 + p {
+    font-size: 1rem;
+  }
+  .as-kicker {
+    font-size: 0.67rem;
+    letter-spacing: 0.075em;
+  }
+  .as-kicker span {
+    display: none;
+  }
+  .as-position {
+    max-width: none;
+  }
+  .as-actions {
+    gap: 1rem;
+  }
+  .as-actions .as-play {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 0.5rem;
+  }
+  [data-audioshelf] .as-home .safe-ps-10e {
+    padding-inline-start: calc(var(--safe-start) + var(--as-gutter));
+  }
+  [data-audioshelf] .as-home .safe-ps-8e {
+    padding-inline-start: calc(var(--safe-start) + var(--as-gutter) - 0.5em);
+  }
+  [data-book-detail] .max-w-72 {
+    max-width: min(55vw, 14rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .as-cover,
+  .as-play,
+  [data-audioshelf] .box-shadow-book {
+    transition: transform 180ms ease;
+  }
+  .as-cover:hover,
+  .as-play:hover,
+  [data-audioshelf] [cy-id='mediaCard']:hover .box-shadow-book {
+    transform: translateY(-2px);
+  }
+}
+/* Leave the library scroller usable above the player on short displays. */
+@media (orientation: landscape) and (max-height: 600px) {
+  html:has([data-audioshelf]) {
+    --as-nav-height: 0px;
+  }
+  .as-bottom,
+  .as-catalog h1 {
+    display: none;
+  }
+  .as-catalog {
+    padding-block-start: 0;
+  }
+  .as-spotlight {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    grid-template-areas: 'cover heading' 'cover position' 'cover actions';
+    padding-block: 0.6rem;
+    row-gap: 0.35rem;
+  }
+  .as-heading h1 {
+    font-size: 1.65rem;
+    margin-block: 0;
+  }
+  .as-heading .as-kicker,
+  .as-heading h1 + p {
+    display: none;
+  }
+}
+@media (max-width: 47.99rem) {
+  [data-audioshelf] [cy-id='detailBottom'] > div:first-child {
+    font-size: max(0.9em, 0.9rem) !important;
+  }
+}
