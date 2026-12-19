@@ -1,0 +1,24 @@
+services:
+  audioshelf:
+    image: audioshelf:${AUDIOSHELF_TAG:-review}
+    build:
+      context: .
+      additional_contexts:
+        localweb: ./dist/web/dist
+      args:
+        WEB_RUNTIME: localweb
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${AUDIOSHELF_PORT:-13378}:80"
+    environment:
+      TZ: ${TZ:-Europe/Madrid}
+      ROUTER_BASE_PATH: /audiobookshelf
+    volumes:
+      - "${AUDIOSHELF_DATA:?Set AUDIOSHELF_DATA}/config:/config"
+      - "${AUDIOSHELF_DATA:?Set AUDIOSHELF_DATA}/metadata:/metadata"
+      - "${AUDIOSHELF_DATA:?Set AUDIOSHELF_DATA}/books:/audiobooks:ro"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

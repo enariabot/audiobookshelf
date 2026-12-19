@@ -1,3 +1,4 @@
+ARG WEB_RUNTIME=fetch-client
 ARG NUSQLITE3_DIR="/usr/local/lib/nusqlite3"
 ARG NUSQLITE3_PATH="${NUSQLITE3_DIR}/libnusqlite3.so"
 
@@ -7,7 +8,10 @@ FROM node:24-alpine AS fetch-client
 WORKDIR /fetch
 COPY package.json /fetch/package.json
 COPY scripts/fetch-client-react-runtime.js /fetch/scripts/fetch-client-react-runtime.js
-RUN node scripts/fetch-client-react-runtime.js --out /out/client-react
+RUN node scripts/fetch-client-react-runtime.js --out /client-react
+
+# AudioShelf can supply an assembled client via a named BuildKit context.
+FROM ${WEB_RUNTIME} AS web-runtime
 
 ### STAGE 1: Compile server on the builder CPU (avoid QEMU SIGILL from tsc on arm64) ###
 FROM --platform=$BUILDPLATFORM node:24-alpine AS compile-server
@@ -65,7 +69,7 @@ WORKDIR /app
 
 # The React runtime must be writable: startup rewrites the base-path placeholder
 # and Next writes its cache under .next.
-COPY --from=fetch-client /out/client-react /app/client-react
+COPY --from=web-runtime /client-react /app/client-react
 RUN chmod -R a+rwX /app/client-react/.next
 COPY --from=build-server /server /app
 COPY --from=build-server ${NUSQLITE3_PATH} ${NUSQLITE3_PATH}
