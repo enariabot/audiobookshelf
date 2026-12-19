@@ -56,3 +56,22 @@ Sobre las revisiones anteriores, antes de editar el fork, se utilizó Linux x64,
 | Instalabilidad | Service worker activo. La primera consulta CDP informó in-incognito. No se instaló en Android. |
 
 No se ejecutaron los artefactos distribuidos por CI para Windows, Debian ni el empaquetado con pkg. Las pruebas de navegador cubren una sesión de laboratorio, no sustituyen ensayos con hardware Android.
+
+## Verificación de la primera interfaz
+
+Se aplicó el parche sobre un segundo clon limpio de la etiqueta, se compararon los árboles src y cypress/tests con los usados para compilar y se ensambló el runtime oficial. El servidor y la API permanecen sin cambios. No se incluyen credenciales, archivos de ejemplo o datos de usuario en Git.
+
+| Caso | Resultado |
+| --- | --- |
+| Servidor | npm run lint y npm test correctos, 501 pruebas y compilación TypeScript |
+| Web | pnpm run check correcto, incluidos ambos proyectos TypeScript, ESLint, cadenas y formato de idiomas. Build y assemble-runtime correctos |
+| Navegación autenticada | Chromium de escritorio 1440 × 940 y ventanas 390 × 844 y 844 × 390. Inicio, reanudación, pausa, ficha, catálogo, filtro En curso (3 de 10), regreso al inicio y mini reproductor persistente. Comprobados tema claro y oscuro |
+| Sin progreso | Instancia de prueba, segunda biblioteca vacía a 360 × 800. Tras escanear un M4B sin imagen se mostró portada de reserva y se abrió el reproductor con Enter |
+| PWA | En perfil normal de Chromium, service worker activo y Page.getInstallabilityErrors sin errores en localhost con prefijo. No demuestra instalación o audio en segundo plano en Android |
+| Docker | Configuración Compose válida. Imagen linux/amd64 construida mediante BuildKit con la CA del entorno montada como secreto temporal en los pasos de descarga por un error de confianza TLS de Alpine. Contenedor efímero sin red externa, GET /audiobookshelf/healthcheck devolvió 200 OK. No se publicó la imagen |
+
+**Reanudación observada.** En esta prueba el punto inicial era 38 min 42 s. Tras unos 27 s de escucha se pausó en 39 min 09 s y se recargó la página. SQLite conservaba 2342,37 s (39 min 02 s) y el reproductor mostraba 39 min 04 s dos segundos después de volver a darle al botón. La diferencia es compatible con los umbrales de usePlaybackSession (primera sincronización a los 20 s, siguientes cada 10 s). No se garantiza precisión al segundo al recargar o cerrar. Repetir en Android y comparar pausa, cierre normal y pérdida de conexión antes de proponer cambios al motor.
+
+Para reproducir el recorrido, usar [DEPLOYMENT](DEPLOYMENT.md), crear una biblioteca de libros en una instancia de prueba, escanear obras con y sin capítulos y guardar progreso parcial en varias. Abrir la biblioteca en español, comprobar que el destacado coincide con el primer audio válido de la escucha en curso y comparar porcentaje y capítulo con la ficha. Reproducir más de 20 s, cambiar de pantalla sin recargar, filtrar, pausar, recargar y comparar contra GET /api/me/progress/:id con la misma cuenta. Repetir sin permisos de edición antes de promocionar la versión.
+
+**Cypress y permisos.** La ejecución completa personalizada dio 925/927 en 60 especificaciones. Dos casos de ModalHistory agotaron 4 s al navegar hacia atrás con diálogos anidados durante trabajos concurrentes. Se repitieron ModalHistory y audioshelf/listening sin cambiar código ni umbrales, con 16/16 y 4/4 correctas. No se ha aislado la causa ni obtenido un pase completo en una única ejecución personalizada. En otra sesión de Chromium a 768 × 1024, una cuenta de usuario limitada a una biblioteca sin edición mostró Reproducir y no mostró Editar.
